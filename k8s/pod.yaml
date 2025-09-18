@@ -1,0 +1,17 @@
+# Define a versão da API do Kubernetes a ser usada para este recurso.
+apiVersion: v1
+# Especifica que este recurso é um Pod, a menor unidade de implantação no Kubernetes.
+kind: Pod
+metadata:
+  # Nome do Pod.
+  name: "goserver"
+  labels:
+    # Rótulo para identificar o Pod.
+    app: "goserver"
+spec:
+  # Define os containers que serão executados dentro deste Pod.
+  containers:
+    - name: "goserver"
+      # Imagem Docker a ser usada para o container.
+      # Atualizado para v4 para consistência.
+      image: "celsovcsantos/hello-go:v4"

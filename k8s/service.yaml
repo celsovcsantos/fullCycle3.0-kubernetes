@@ -1,0 +1,24 @@
+# Define a versão da API do Kubernetes a ser usada para este recurso.
+apiVersion: v1
+# Especifica que este recurso é um Service.
+kind: Service
+metadata:
+  # Nome do Service.
+  name: goserver-service
+spec:
+  # Define o seletor de rótulos para o Service.
+  # Este Service irá rotear o tráfego para Pods que possuem o rótulo "app: goserver".
+  selector:
+    app: goserver
+  # Define o tipo de Service. ClusterIP expõe o Service em um IP interno no cluster.
+  # Este tipo torna o Service acessível apenas de dentro do cluster.
+  type: ClusterIP
+  ports:
+    # Define as portas que o Service irá expor.
+    - name: goserver-service
+      # A porta na qual o Service estará disponível.
+      port: 80
+      # A porta no container para a qual o tráfego será roteado.
+      targetPort: 8000
+      # O protocolo a ser usado para esta porta.
+      protocol: TCP

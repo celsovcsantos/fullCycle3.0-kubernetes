@@ -1,0 +1,12 @@
+# Define o tipo de recurso, neste caso, um Cluster do Kind.
+kind: Cluster
+# Especifica a versão da API do Kind a ser usada.
+apiVersion: kind.x-k8s.io/v1alpha4
+# Lista os nós que comporão o cluster Kind.
+nodes:
+# Um nó com a função de control-plane (plano de controle), responsável por gerenciar o cluster.
+- role: control-plane
+# Três nós com a função de worker, onde os Pods da aplicação serão executados.
+- role: worker
+- role: worker
+- role: worker

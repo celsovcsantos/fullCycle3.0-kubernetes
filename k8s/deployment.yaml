@@ -1,0 +1,67 @@
+# Define a versão da API do Kubernetes a ser usada para este recurso.
+apiVersion: apps/v1
+# Especifica que este recurso é um Deployment.
+kind: Deployment
+metadata:
+  # Nome do Deployment.
+  name: "goserver"
+  labels:
+    # Rótulo para identificar o Deployment.
+    app: "goserver"
+spec:
+  # Define como o controlador de Deployment encontra os Pods que ele gerencia.
+  selector:
+    matchLabels:
+      # Os Pods com este rótulo serão gerenciados por este Deployment.
+      app: "goserver"
+  # Número desejado de réplicas do Pod.
+  replicas: 1
+  # Modelo para os Pods que serão criados por este Deployment.
+  template:
+    metadata:
+      labels:
+        # Rótulo aplicado aos Pods.
+        app: "goserver"
+    spec:
+      containers:
+        # Define o container principal dentro do Pod.
+        - name: "goserver"
+          # Imagem Docker a ser usada para o container.
+          image: "celsovcsantos/hello-go:v5.3"
+          # Variáveis de ambiente passadas para o container.
+          envFrom:
+            - configMapRef:
+                name: goserver-env
+          # env:
+          #   - name: NAME
+          #     valueFrom:
+          #       configMapKeyRef:
+          #         name: goserver-env
+          #         key: NAME
+          #   - name: AGE
+          #     valueFrom:
+          #       configMapKeyRef:
+          #         name: goserver-env
+          #         key: AGE
+          #   - name: PORT
+          #     valueFrom:
+          #       configMapKeyRef:
+          #         name: goserver-env
+          #         key: PORT
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+          volumeMounts:
+            - mountPath: /go/myfamily
+              name: config
+      volumes:
+        - name: config
+          configMap:
+            name: configmap-family
+            items:
+              - key: members
+                path: family.txt

@@ -1,0 +1,31 @@
+# Define a versão da API do Kubernetes a ser usada para este recurso.
+apiVersion: apps/v1
+# Especifica que este recurso é um ReplicaSet.
+kind: ReplicaSet
+metadata:
+  # Nome do ReplicaSet.
+  name: "goserver"
+  labels:
+    # Rótulo para identificar o ReplicaSet.
+    app: "goserver"
+spec:
+  # Define como o controlador de ReplicaSet encontra os Pods que ele gerencia.
+  selector:
+    matchLabels:
+      # Os Pods com este rótulo serão gerenciados por este ReplicaSet.
+      app: "goserver"
+  # Número desejado de réplicas do Pod.
+  replicas: 10
+  # Modelo para os Pods que serão criados por este ReplicaSet.
+  template:
+    metadata:
+      labels:
+        # Rótulo aplicado aos Pods.
+        app: "goserver"
+    spec:
+      containers:
+        # Define o container principal dentro do Pod.
+        - name: "goserver"
+          # Imagem Docker a ser usada para o container.
+          # Atualizado para v4 para consistência.
+          image: "celsovcsantos/hello-go:v4"
